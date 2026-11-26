@@ -15,13 +15,15 @@ import {
   normalizeTermKey,
   resolveSafeNestedTags,
 } from '../engines/termEngine';
+import { getTermCardFormatting } from '../engines/acquisitionEngine';
 import { buildTermMediaBlueprint } from '../engines/mediaEngine';
-import type { MechanismData, SpaceRegime } from '../types/science';
+import type { AcquisitionFormat, MechanismData, SpaceRegime } from '../types/science';
 
 interface FourQuestionDrawerProps {
   mechanism: MechanismData;
   tagStack: string[];
   activeRegime: SpaceRegime;
+  activeFormat: AcquisitionFormat;
   isOffline: boolean;
   onPushTag: (termKey: string) => void;
   onBackOneTag: () => void;
@@ -34,6 +36,7 @@ export const FourQuestionDrawer: React.FC<FourQuestionDrawerProps> = ({
   mechanism,
   tagStack,
   activeRegime,
+  activeFormat,
   isOffline,
   onPushTag,
   onBackOneTag,
@@ -65,6 +68,7 @@ export const FourQuestionDrawer: React.FC<FourQuestionDrawerProps> = ({
     mechanism.termDictionary
   );
   const mediaBlueprint = buildTermMediaBlueprint(card, activeRegime);
+  const formatLabels = getTermCardFormatting(activeFormat, card);
 
   const handleToggleAudio = () => {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
@@ -199,16 +203,41 @@ export const FourQuestionDrawer: React.FC<FourQuestionDrawerProps> = ({
 
         {/* Scrollable 4-Question Card Body */}
         <div className="flex-1 overflow-y-auto p-5 space-y-4">
-          <h2 className="text-2xl font-display font-bold text-[var(--text-primary)]">
-            {card.term}
-          </h2>
+          <div className="space-y-1.5">
+            <h2 className="text-2xl font-display font-bold text-[var(--text-primary)]">
+              {card.term}
+            </h2>
+            {formatLabels.bannerTag && (
+              <div
+                style={{
+                  backgroundColor: 'var(--banner-bg)',
+                  borderColor: 'var(--banner-border)',
+                  color: 'var(--text-primary)',
+                }}
+                className="px-3 py-2 border rounded-lg text-xs font-medium leading-relaxed"
+              >
+                <span
+                  className="font-mono font-semibold mr-1.5"
+                  style={{ color: 'var(--banner-accent)' }}
+                >
+                  {activeFormat === 'system_narrative' ? '[ANOMALY]' : '[INVARIANT]'}
+                </span>
+                {formatLabels.bannerTag.replace(/^\[(ANOMALY · ENTRY GATE|INVARIANT)\]\s*/, '')}
+              </div>
+            )}
+          </div>
 
           <div className="grid grid-cols-1 gap-3">
             <div className="p-3.5 bg-[var(--bg-elevated)] border border-[var(--border-hairline)] rounded-lg space-y-1">
               <div className="text-xs font-mono font-semibold text-[var(--accent-link)]">
-                WHAT
+                {formatLabels.whatLabel}
               </div>
               <p className="text-sm text-[var(--text-primary)] leading-relaxed">
+                {formatLabels.whatPrefix && (
+                  <span className="font-mono text-xs font-semibold text-[var(--accent-link)]">
+                    {formatLabels.whatPrefix}
+                  </span>
+                )}
                 <TaggedText
                   text={card.what}
                   dictionary={mechanism.termDictionary}
@@ -220,9 +249,17 @@ export const FourQuestionDrawer: React.FC<FourQuestionDrawerProps> = ({
 
             <div className="p-3.5 bg-[var(--bg-elevated)] border border-[var(--border-hairline)] rounded-lg space-y-1">
               <div className="text-xs font-mono font-semibold text-[var(--accent-link)]">
-                HOW
+                {formatLabels.howLabel}
               </div>
               <p className="text-sm text-[var(--text-primary)] leading-relaxed">
+                {formatLabels.howPrefix && (
+                  <span
+                    className="font-mono text-xs font-semibold"
+                    style={{ color: 'var(--status-elevated)' }}
+                  >
+                    {formatLabels.howPrefix}
+                  </span>
+                )}
                 <TaggedText
                   text={card.how}
                   dictionary={mechanism.termDictionary}
@@ -234,9 +271,14 @@ export const FourQuestionDrawer: React.FC<FourQuestionDrawerProps> = ({
 
             <div className="p-3.5 bg-[var(--bg-elevated)] border border-[var(--border-hairline)] rounded-lg space-y-1">
               <div className="text-xs font-mono font-semibold text-[var(--accent-link)]">
-                WHERE
+                {formatLabels.whereLabel}
               </div>
               <p className="text-sm text-[var(--text-primary)] leading-relaxed">
+                {formatLabels.wherePrefix && (
+                  <span className="font-mono text-xs font-semibold text-[var(--text-muted)]">
+                    {formatLabels.wherePrefix}
+                  </span>
+                )}
                 <TaggedText
                   text={card.where}
                   dictionary={mechanism.termDictionary}
@@ -248,9 +290,17 @@ export const FourQuestionDrawer: React.FC<FourQuestionDrawerProps> = ({
 
             <div className="p-3.5 bg-[var(--bg-elevated)] border border-[var(--border-hairline)] rounded-lg space-y-1">
               <div className="text-xs font-mono font-semibold text-[var(--accent-link)]">
-                WHICH
+                {formatLabels.whichLabel}
               </div>
               <p className="text-sm text-[var(--text-primary)] leading-relaxed">
+                {formatLabels.whichPrefix && (
+                  <span
+                    className="font-mono text-xs font-semibold"
+                    style={{ color: 'var(--status-critical)' }}
+                  >
+                    {formatLabels.whichPrefix}
+                  </span>
+                )}
                 <TaggedText
                   text={card.which}
                   dictionary={mechanism.termDictionary}
@@ -271,9 +321,17 @@ export const FourQuestionDrawer: React.FC<FourQuestionDrawerProps> = ({
                 className="text-xs font-mono font-semibold"
                 style={{ color: 'var(--banner-accent)' }}
               >
-                SPACE + AI LINK
+                {formatLabels.spaceLabel}
               </div>
               <p className="text-sm text-[var(--text-primary)] leading-relaxed">
+                {formatLabels.spacePrefix && (
+                  <span
+                    className="font-mono text-xs font-semibold"
+                    style={{ color: 'var(--status-nominal)' }}
+                  >
+                    {formatLabels.spacePrefix}
+                  </span>
+                )}
                 <TaggedText
                   text={card.spaceAiLink}
                   dictionary={mechanism.termDictionary}

@@ -21,8 +21,19 @@ export const CONTEXT_SHIFTED_ENGLISH_WORDS = new Set([
   'cascade',
 ]);
 
+export const TELEMETRY_CUE_TAGS = new Set([
+  'anomaly',
+  'bottleneck',
+  'threshold',
+  'locked_insight',
+  'invariant_core',
+  'multi_domain_coupling_matrix',
+  'edge_case_falsification',
+  'synthesis_relay',
+]);
+
 export interface TextSegment {
-  type: 'text' | 'tag';
+  type: 'text' | 'tag' | 'cue';
   content: string;
   termKey?: string;
 }
@@ -34,6 +45,7 @@ export function normalizeTermKey(raw: string): string {
 /**
  * Parses text containing explicit `[term]` brackets OR highlights known dictionary keys
  * while leaving ordinary everyday English untagged.
+ * Preserves structured telemetry cues like [ANOMALY], [BOTTLENECK], [THRESHOLD], [LOCKED INSIGHT].
  * When `excludeKeys` is provided (e.g., current card + ancestors), self-references and parent
  * circular tags are never rendered as clickable nested tags.
  */
@@ -105,7 +117,9 @@ export function segmentTaggedText(
     const rawTerm = match[1];
     const norm = normalizeTermKey(rawTerm);
     const dictKey = dictLookup.get(norm);
-    if (dictKey && !excludeKeys.has(norm)) {
+    if (TELEMETRY_CUE_TAGS.has(norm)) {
+      segments.push({ type: 'cue', content: `[${rawTerm}]` });
+    } else if (dictKey && !excludeKeys.has(norm)) {
       segments.push({ type: 'tag', content: rawTerm, termKey: dictKey });
     } else {
       segments.push({ type: 'text', content: rawTerm });

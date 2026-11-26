@@ -228,6 +228,58 @@ export function buildDeterministicOfflineMechanism(
           'AI navigator: Predictive [twin] monitors telemetry [signal] to trim setpoints autonomously.',
         ],
       },
+      highMomentumNarrative: {
+        anomalyHook: `[ANOMALY] Moving ${cleanTitle} off Earth collapses buoyancy-driven mixing and ambient cooling, exposing hidden [gradient] bottlenecks before standard SOP alarms trigger.`,
+        stages: [
+          {
+            stageLabel: 'Entry Gate',
+            telemetryTag: 'BOTTLENECK',
+            headline: 'Terrestrial Anchor to 0g Interface',
+            narrative: `Baseline ${input.setting.replace('_', ' ')} [tolerance] loses gravitational settling immediately upon orbital injection, forcing diffusion to govern initial boundary [flux].`,
+          },
+          {
+            stageLabel: 'Bottleneck / Filter',
+            telemetryTag: 'BOTTLENECK',
+            headline: 'Boundary Layer & Phase Stagnation',
+            narrative: `[BOTTLENECK] Unstirred diffusion layers thicken across active interfaces while trapped [phase] pockets restrict heat and reagent transfer.`,
+          },
+          {
+            stageLabel: 'Systemic Consequence',
+            telemetryTag: 'THRESHOLD',
+            headline: 'Cumulative Drift Under Closed-Loop Load',
+            narrative: `[THRESHOLD] Sustained radiation [load] and zero-resupply [batch] constraints compound calibration [drift] until terrestrial operating margins invert.`,
+          },
+          {
+            stageLabel: 'AI / Space Override',
+            telemetryTag: 'LOCKED INSIGHT',
+            headline: 'Autonomous Twin Setpoint Lock',
+            narrative: `[LOCKED INSIGHT] An onboard predictive [twin] filters real-time sensor [signal]s to recalibrate actuator pacing and preserve closed-loop [tolerance].`,
+          },
+        ],
+      },
+      firstPrinciplesMatrix: {
+        invariantCore: {
+          governingLaw: 'J_net = -D(dC/dx) | Margin = R_control - R_drift',
+          axiom: `${cleanTitle} remains inside operational [tolerance] only while active control feedback compensates for lost buoyancy [gradient]s and cumulative orbital [load].`,
+        },
+        couplingMatrix: [
+          {
+            molecular: `Primary molecular/process coupling across ${cleanTitle} active boundary layers and phase interfaces.`,
+            spaceDrift: `Microgravity flattens convective [gradient]s and traps secondary [phase] states while radiation drives [drift].`,
+            aiCountermeasure: `Predictive digital [twin] fuses inline [signal]s to trim actuator [flux] before off-spec [batch] states occur.`,
+          },
+          {
+            molecular: `Baseline ${input.setting.replace('_', ' ')} operating envelope and structural/redox reserve.`,
+            spaceDrift: `Closed-loop resupply absence eliminates terrestrial discard/flush recovery paths under high [load].`,
+            aiCountermeasure: `Autonomous anomaly isolation shifts subsystems into degraded-mode safe envelopes automatically.`,
+          },
+        ],
+        edgeCaseFalsification: {
+          condition: `1g Open-Loop Convective Steady State vs. 0g Closed-Loop Diffusion Regime`,
+          inversionOutcome: `Empirical Earth transfer coefficients overestimate mixing rate and underestimate localized thermal/concentration spikes once gravity-driven convection vanishes.`,
+        },
+        synthesisRelay: `Lost convection compresses process margins; predictive twins modulate boundary flux to preserve closed-loop stability.`,
+      },
     },
     termDictionary,
     simulationProfile: {

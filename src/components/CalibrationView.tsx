@@ -1,6 +1,10 @@
 import React, { useState } from 'react';
 import { Check, RefreshCw, SkipForward, SlidersHorizontal } from 'lucide-react';
-import { ACQUISITION_FORMATS } from '../engines/acquisitionEngine';
+import {
+  ACQUISITION_FORMATS,
+  resolveFirstPrinciplesMatrix,
+  resolveSystemNarrative,
+} from '../engines/acquisitionEngine';
 import type {
   AcquisitionFormat,
   CalibrationState,
@@ -78,6 +82,52 @@ export const CalibrationView: React.FC<CalibrationViewProps> = ({
         </div>
       );
     }
+    if (formatId === 'system_narrative') {
+      const narrative = resolveSystemNarrative(mechanism);
+      return (
+        <div className="space-y-1.5 text-xs">
+          <div className="p-2 bg-[var(--bg-card)] border border-[var(--border-hairline)] rounded text-[var(--text-primary)]">
+            {narrative.anomalyHook.replace(/\[([^\]]+)\]/g, (_, w) =>
+              w === 'ANOMALY' ? '[ANOMALY]' : w
+            )}
+          </div>
+          {narrative.stages.slice(0, 2).map((stage) => (
+            <div
+              key={stage.stageLabel}
+              className="p-2 bg-[var(--bg-card)] border border-[var(--border-hairline)] rounded"
+            >
+              <span className="font-mono text-[var(--accent-link)] mr-1.5">
+                {stage.stageLabel}:
+              </span>
+              <span className="font-semibold text-[var(--text-primary)]">
+                {stage.headline}
+              </span>
+            </div>
+          ))}
+        </div>
+      );
+    }
+    if (formatId === 'first_principles_matrix') {
+      const matrix = resolveFirstPrinciplesMatrix(mechanism);
+      return (
+        <div className="space-y-1.5 text-xs">
+          <div className="p-2 bg-[var(--bg-card)] border border-[var(--border-hairline)] rounded">
+            <div className="font-mono text-[var(--accent-link)]">
+              [INVARIANT CORE] {matrix.invariantCore.governingLaw}
+            </div>
+            <div className="text-[var(--text-secondary)] mt-1">
+              {matrix.invariantCore.axiom.replace(/\[|\]/g, '')}
+            </div>
+          </div>
+          <div className="p-2 bg-[var(--bg-card)] border border-[var(--border-hairline)] rounded text-[var(--text-primary)]">
+            <span className="font-mono text-[var(--accent-link)] mr-1">
+              [SYNTHESIS RELAY]
+            </span>
+            {matrix.synthesisRelay}
+          </div>
+        </div>
+      );
+    }
     return (
       <ul className="space-y-1.5 text-xs text-[var(--text-secondary)]">
         {mechanism.formatVariants.leanTapStream.bullets.slice(0, 3).map((b, i) => (
@@ -105,7 +155,7 @@ export const CalibrationView: React.FC<CalibrationViewProps> = ({
             First-Read Acquisition Test & Adaptive Format Loop
           </h1>
           <p className="text-sm text-[var(--text-secondary)] max-w-3xl">
-            Compare how <span className="font-medium text-[var(--text-primary)]">{mechanism.title}</span> reads across four distinct formats. Lock the one that clicks immediately—or mark a mismatch to iterate layout, pacing, and hooks.
+            Compare how <span className="font-medium text-[var(--text-primary)]">{mechanism.title}</span> reads across six distinct formats—including High-Momentum System Narrative and High-Density First-Principles Matrix. Lock the one that clicks immediately—or mark a mismatch to iterate layout, pacing, and hooks.
           </p>
         </div>
 
@@ -159,7 +209,7 @@ export const CalibrationView: React.FC<CalibrationViewProps> = ({
         />
       </div>
 
-      {/* 4 Formats Comparison Grid */}
+      {/* 6 Formats Comparison Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {ACQUISITION_FORMATS.map((fmt) => {
           const isActive = calibration.activeFormat === fmt.id;

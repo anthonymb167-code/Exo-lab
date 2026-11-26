@@ -59,6 +59,8 @@ app.post('/api/mechanism/generate', async (req, res) => {
       'Tag domain/industrial terms AND context-shifted ordinary English words (like drift, load, flux, barrier, clearance, gradient, phase, batch, tolerance, twin, signal) inline using [bracket] notation ONLY for words included in termDictionary.',
       'Never self-reference a term inside its own nestedTags list.',
       'Do not fabricate fake experimental measurements; express off-Earth simulation shifts directionally/qualitatively.',
+      'For highMomentumNarrative: ZERO fantasy, cultivation, xianxia, or fictional metaphors; 100% serious scientific, medical, and engineering prose. Open anomalyHook with [ANOMALY] and structure 4 escalating stages (Entry Gate, Bottleneck / Filter, Systemic Consequence, AI / Space Override) using [BOTTLENECK], [THRESHOLD], and [LOCKED INSIGHT] payoffs.',
+      'For firstPrinciplesMatrix: maximum analytical density with zero filler: invariantCore (governing equation/law + 1-sentence axiom), couplingMatrix (parallel molecular/spaceDrift/aiCountermeasure bullets), edgeCaseFalsification (boundary condition/paradigm inversion), and synthesisRelay (10-to-15 words capturing the system invariant).',
     ].join(' ');
 
     const userPrompt = `Generate a complete Space + AI interactive mechanism dossier in JSON for:
@@ -151,6 +153,66 @@ Include 6 to 8 rich TermCard entries in termDictionary (returned as an array of 
               },
             },
             leanBullets: { type: Type.ARRAY, items: { type: Type.STRING } },
+            highMomentumNarrative: {
+              type: Type.OBJECT,
+              properties: {
+                anomalyHook: { type: Type.STRING },
+                stages: {
+                  type: Type.ARRAY,
+                  items: {
+                    type: Type.OBJECT,
+                    properties: {
+                      stageLabel: { type: Type.STRING },
+                      telemetryTag: { type: Type.STRING },
+                      headline: { type: Type.STRING },
+                      narrative: { type: Type.STRING },
+                    },
+                    required: ['stageLabel', 'telemetryTag', 'headline', 'narrative'],
+                  },
+                },
+              },
+              required: ['anomalyHook', 'stages'],
+            },
+            firstPrinciplesMatrix: {
+              type: Type.OBJECT,
+              properties: {
+                invariantCore: {
+                  type: Type.OBJECT,
+                  properties: {
+                    governingLaw: { type: Type.STRING },
+                    axiom: { type: Type.STRING },
+                  },
+                  required: ['governingLaw', 'axiom'],
+                },
+                couplingMatrix: {
+                  type: Type.ARRAY,
+                  items: {
+                    type: Type.OBJECT,
+                    properties: {
+                      molecular: { type: Type.STRING },
+                      spaceDrift: { type: Type.STRING },
+                      aiCountermeasure: { type: Type.STRING },
+                    },
+                    required: ['molecular', 'spaceDrift', 'aiCountermeasure'],
+                  },
+                },
+                edgeCaseFalsification: {
+                  type: Type.OBJECT,
+                  properties: {
+                    condition: { type: Type.STRING },
+                    inversionOutcome: { type: Type.STRING },
+                  },
+                  required: ['condition', 'inversionOutcome'],
+                },
+                synthesisRelay: { type: Type.STRING },
+              },
+              required: [
+                'invariantCore',
+                'couplingMatrix',
+                'edgeCaseFalsification',
+                'synthesisRelay',
+              ],
+            },
             termEntries: {
               type: Type.ARRAY,
               items: {
@@ -209,6 +271,8 @@ Include 6 to 8 rich TermCard entries in termDictionary (returned as an array of 
             'checkpoints',
             'audioBeats',
             'leanBullets',
+            'highMomentumNarrative',
+            'firstPrinciplesMatrix',
             'termEntries',
             'primaryOutputs',
           ],
@@ -232,6 +296,7 @@ app.post('/api/term/expand', async (req, res) => {
       question,
       regime,
       level,
+      activeFormat,
       externalNotes,
       tappedHistory,
     } = req.body ?? {};
@@ -240,6 +305,13 @@ app.post('/api/term/expand', async (req, res) => {
       res.status(400).json({ error: 'Term and question are required.' });
       return;
     }
+
+    const formatDirective =
+      activeFormat === 'system_narrative'
+        ? 'Format in High-Momentum System Narrative: pure serious science (zero fantasy), start with [ANOMALY] or [BOTTLENECK], drive cause-and-effect toward [THRESHOLD] and [LOCKED INSIGHT].'
+        : activeFormat === 'first_principles_matrix'
+        ? 'Format in High-Density First-Principles Matrix: zero filler, state [INVARIANT CORE] equation/law, space coupling drift, and [EDGE-CASE FALSIFICATION] boundary in ultra-dense prose.'
+        : 'Provide a tight, high-signal 3-sentence Space + AI + industrial answer (no textbook walls).';
 
     const ai = getAiClient();
     const response = await ai.models.generateContent({
@@ -253,7 +325,7 @@ ${externalNotes ? `External company/intern note context: ${String(externalNotes)
 
 User question: ${String(question).slice(0, 600)}
 
-Provide a tight, high-signal 3-sentence Space + AI + industrial answer (no textbook walls).`,
+${formatDirective}`,
       config: {
         thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
       },

@@ -10,6 +10,7 @@ interface RegimeBarProps {
   activeFormat: AcquisitionFormat;
   isFormatLocked: boolean;
   onOpenCalibration: () => void;
+  onSwitchFormat: (format: AcquisitionFormat) => void;
   isOffline: boolean;
   onToggleOffline: () => void;
   queuedSyncCount: number;
@@ -30,6 +31,7 @@ export const RegimeBar: React.FC<RegimeBarProps> = ({
   activeFormat,
   isFormatLocked,
   onOpenCalibration,
+  onSwitchFormat,
   isOffline,
   onToggleOffline,
   queuedSyncCount,
@@ -70,9 +72,9 @@ export const RegimeBar: React.FC<RegimeBarProps> = ({
         </div>
       </div>
 
-      {/* Format Calibration Indicator + Online/Offline Control */}
-      <div className="flex flex-wrap items-center gap-4 text-xs">
-        <div className="flex items-center gap-2 text-[var(--text-secondary)]">
+      {/* Format Calibration Indicator + Quick Flow Switcher + Online/Offline Control */}
+      <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs">
+        <div className="flex flex-wrap items-center gap-2 text-[var(--text-secondary)]">
           <span>Active Format:</span>
           <span className="font-semibold text-[var(--text-primary)]">
             {formatMeta.shortTitle}
@@ -87,6 +89,38 @@ export const RegimeBar: React.FC<RegimeBarProps> = ({
             className="text-[var(--accent-link)] font-medium hover:underline whitespace-nowrap shrink-0 cursor-pointer ml-1"
           >
             Test / Switch
+          </button>
+        </div>
+
+        {/* Instant toggle between High-Momentum System Narrative and High-Density First-Principles Matrix */}
+        <div
+          role="group"
+          aria-label="Quick toggle between Narrative flow and Matrix speed"
+          className="inline-flex items-center gap-1 p-0.5 bg-[var(--bg-elevated)] border border-[var(--border-hairline)] rounded-lg"
+        >
+          <button
+            type="button"
+            onClick={() => onSwitchFormat('system_narrative')}
+            title="High-Momentum System Narrative (mellow/tired flow)"
+            className={`px-2.5 py-1 text-[11px] font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              activeFormat === 'system_narrative'
+                ? 'bg-[var(--bg-card)] text-[var(--text-primary)] border border-[var(--border-hairline)]'
+                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+            }`}
+          >
+            System Narrative
+          </button>
+          <button
+            type="button"
+            onClick={() => onSwitchFormat('first_principles_matrix')}
+            title="High-Density First-Principles Matrix (peak analytical speed)"
+            className={`px-2.5 py-1 text-[11px] font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              activeFormat === 'first_principles_matrix'
+                ? 'bg-[var(--bg-card)] text-[var(--text-primary)] border border-[var(--border-hairline)]'
+                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+            }`}
+          >
+            1st-Principles Matrix
           </button>
         </div>
 

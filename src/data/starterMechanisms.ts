@@ -122,6 +122,74 @@ export const STARTER_MECHANISMS: MechanismData[] = [
           'AI navigator: Pharmacokinetic [twin] detects early enzyme [drift] and adapts dose spacing autonomously.',
         ],
       },
+      highMomentumNarrative: {
+        anomalyHook:
+          '[ANOMALY] A standard 1 g Earth dose given to a fasting astronaut during a solar particle event can push hepatic redox [tolerance] toward failure before plasma levels even peak.',
+        stages: [
+          {
+            stageLabel: 'Entry Gate',
+            telemetryTag: 'BOTTLENECK',
+            headline: 'Gastric Unstirred Dissolution & BBB Split',
+            narrative:
+              'Without buoyancy mixing in microgravity, tablet disintegration stalls inside an unstirred GI [phase] layer, delaying portal influx before lipophilic drug crosses the CNS [barrier] to form analgesic AM404.',
+          },
+          {
+            stageLabel: 'Bottleneck / Filter',
+            telemetryTag: 'BOTTLENECK',
+            headline: 'CYP2E1 Oxidation Outruns Sulfation',
+            narrative:
+              '[BOTTLENECK] Once Phase II glucuronidation and sulfation saturate, CYP2E1 shunts remaining substrate into reactive electrophile NAPQI—requiring immediate glutathione [clearance].',
+          },
+          {
+            stageLabel: 'Systemic Consequence',
+            telemetryTag: 'THRESHOLD',
+            headline: 'Redox Reserve Collapse & Protein Adducts',
+            narrative:
+              '[THRESHOLD] Cosmic radiation and caloric deficit drain hepatic glutathione below 30% capacity; unbound NAPQI covalently binds mitochondrial proteins, triggering centrilobular necrosis.',
+          },
+          {
+            stageLabel: 'AI / Space Override',
+            telemetryTag: 'LOCKED INSIGHT',
+            headline: 'Closed-Loop Micro-Dose Recalibration',
+            narrative:
+              '[LOCKED INSIGHT] A pharmacokinetic digital [twin] fuses radiation dosimetry and salivary redox [signal]s to stretch dose intervals before oxidative [load] crosses the injury threshold.',
+          },
+        ],
+      },
+      firstPrinciplesMatrix: {
+        invariantCore: {
+          governingLaw:
+            'd[NAPQI]/dt = V_CYP2E1([APAP]) - k_GSH·[GSH]·[NAPQI]',
+          axiom:
+            'Analgesic efficacy scales with CNS AM404 synthesis rate, whereas hepatotoxicity triggers strictly when NAPQI generation outpaces hepatic glutathione [clearance].',
+        },
+        couplingMatrix: [
+          {
+            molecular:
+              'CNS FAAH converts deacetylated p-aminophenol into AM404 (TRPV1/CB1 [signal]); hepatic CYP2E1 generates electrophilic NAPQI quenched by GSH.',
+            spaceDrift:
+              'Microgravity slows portal perfusion and GI dissolution [phase]; ionizing GCR depletes baseline GSH and narrows [tolerance] corridor.',
+            aiCountermeasure:
+              'PBPK digital [twin] tracks cumulative radiation [load] + fasting duration to lock dynamic dose spacing and flag CYP2E1 [drift].',
+          },
+          {
+            molecular:
+              'Phase II glucuronidation/sulfation capacity sets the shunt fraction diverted into Phase I oxidative pathways.',
+            spaceDrift:
+              'Hydrolysis impurities in long-duration stored [batch] cartridges add sub-therapeutic variance and liver enzyme stress.',
+            aiCountermeasure:
+              'Inline spectroscopy screens onboard solid-state cartridges and routes high-risk crew to non-hepatic analgesic protocols.',
+          },
+        ],
+        edgeCaseFalsification: {
+          condition:
+            'Active Molecule vs. Prodrug Inversion (Acetaminophen AM404 routing vs. CYP2D6-dependent Codeine/Tramadol)',
+          inversionOutcome:
+            'CYP2E1 enzyme induction worsens acetaminophen NAPQI toxicity, whereas CYP2D6 genetic or circadian suppression nullifies prodrug analgesia altogether—inverting enzyme-inhibition vs. induction risk.',
+        },
+        synthesisRelay:
+          'Maintain AM404 barrier flux while keeping CYP2E1 NAPQI output strictly below depleted orbital glutathione capacity.',
+      },
     },
     termDictionary: {
       clearance: {
@@ -450,6 +518,73 @@ export const STARTER_MECHANISMS: MechanismData[] = [
           'AI navigator: TEWL + optical [twin] spots microbiome and moisture [drift] days before visible rash.',
         ],
       },
+      highMomentumNarrative: {
+        anomalyHook:
+          '[ANOMALY] Trace detergent residues tolerated safely for years on Earth suddenly ignite mission-halting forearm dermatitis inside a lunar EVA suit cuff.',
+        stages: [
+          {
+            stageLabel: 'Entry Gate',
+            telemetryTag: 'BOTTLENECK',
+            headline: 'Stratum Corneum Lipid Fracture',
+            narrative:
+              'Dry recycled cabin air steepens the outward moisture [gradient], thinning epidermal corneocytes while sharp silicate dust abrades the outer lipid [barrier].',
+          },
+          {
+            stageLabel: 'Bottleneck / Filter',
+            telemetryTag: 'BOTTLENECK',
+            headline: 'Hapten-Protein Covalent Capture',
+            narrative:
+              '[BOTTLENECK] Once paracellular spacing widens, low-mass electrophiles penetrate to viable keratinocytes, bind self-proteins, and ignite Langerhans cytokine [signal] release.',
+          },
+          {
+            stageLabel: 'Systemic Consequence',
+            telemetryTag: 'THRESHOLD',
+            headline: 'Lymphatic Stasis & Elicitation Spike',
+            narrative:
+              '[THRESHOLD] Sluggish microgravity lymphatic drainage traps inflammatory cytokines under occluded suit liners, collapsing chemical [tolerance] and amplifying a delayed T-cell [phase] flare.',
+          },
+          {
+            stageLabel: 'AI / Space Override',
+            telemetryTag: 'LOCKED INSIGHT',
+            headline: 'Pre-Symptomatic TEWL Interception',
+            narrative:
+              '[LOCKED INSIGHT] Multispectral imaging and impedance sensors drive a dermal [twin] that detects microbiome [drift] and suit-joint shear [load] days before erythema erupts.',
+          },
+        ],
+      },
+      firstPrinciplesMatrix: {
+        invariantCore: {
+          governingLaw: 'J_hapten = -D_sc · K_p · (dC/dx) | Risk ~ TEWL · Shear_load',
+          axiom:
+            'Cutaneous sensitization triggers whenever paracellular hapten ingress rate exceeds epidermal lipid repair and lymphatic clearance.',
+        },
+        couplingMatrix: [
+          {
+            molecular:
+              'Lamellar ceramide matrix governs trans-epidermal diffusion; hapten-protein adducts mature dendritic cells for Type IV T-cell priming.',
+            spaceDrift:
+              'Cabin dehydration elevates TEWL [gradient]; regolith abrasion and microgravity lymph stasis extend inflammatory [phase] half-life.',
+            aiCountermeasure:
+              'Optical + impedance dermal [twin] correlates suit humidity [load] with airlock dust counts to deploy pre-flare barrier lipids.',
+          },
+          {
+            molecular:
+              'Commensal skin flora regulate surface pH (~4.7–5.5) and suppress serine protease barrier degradation.',
+            spaceDrift:
+              'Closed-loop air recycling drives opportunistic microbiome [drift] and lowers irritant [tolerance].',
+            aiCountermeasure:
+              'Automated swab analytics differentiate Type IV allergic flare from radiation erythema or chafing.',
+          },
+        ],
+        edgeCaseFalsification: {
+          condition:
+            'Allergic Hapten Elicitation vs. Acute Irritant Contact Dermatitis Inversion',
+          inversionOutcome:
+            'Irritant damage scales linearly with single-dose concentration and requires zero prior immune memory; hapten hypersensitivity flips into exponential T-cell amplification at sub-irritant micro-doses.',
+        },
+        synthesisRelay:
+          'Thinning lipid mortar and dust abrasion lower sensitization threshold; TEWL twins intercept EVA flares.',
+      },
     },
     termDictionary: {
       barrier: {
@@ -720,6 +855,74 @@ export const STARTER_MECHANISMS: MechanismData[] = [
           'AI navigator: Inline spectroscopy + digital [twin] catches nucleation [drift] and diverts off-spec segments.',
         ],
       },
+      highMomentumNarrative: {
+        anomalyHook:
+          '[ANOMALY] Removing gravity eliminates crystal-ruining convection swirls in an orbital reactor—yet a single trapped micro-bubble can dry out the reaction zone and wreck the entire run.',
+        stages: [
+          {
+            stageLabel: 'Entry Gate',
+            telemetryTag: 'BOTTLENECK',
+            headline: 'Capillary Feed & Shear-Free Injection',
+            narrative:
+              'Continuous micro-pumps inject reagent slugs along tight residence-time [tolerance] corridors, trading giant Earth [batch] tanks for low-volume capillary [flux].',
+          },
+          {
+            stageLabel: 'Bottleneck / Filter',
+            telemetryTag: 'BOTTLENECK',
+            headline: 'Zero-Buoyancy Gas-Phase Trapping',
+            narrative:
+              '[BOTTLENECK] Without density settling, off-gassed bubbles refuse to rise; trapped vapor pockets block wall heat transfer and distort concentric thermal [gradient] profiles.',
+          },
+          {
+            stageLabel: 'Systemic Consequence',
+            telemetryTag: 'THRESHOLD',
+            headline: 'Nucleation Drift & Thermal Runaway',
+            narrative:
+              '[THRESHOLD] Fouled optical windows induce sensor [drift] while unvented feedstock variance spikes pump shear [load], pushing crystal size distribution outside GMP spec.',
+          },
+          {
+            stageLabel: 'AI / Space Override',
+            telemetryTag: 'LOCKED INSIGHT',
+            headline: 'Acoustic Degassing & Raman MPC Twin',
+            narrative:
+              '[LOCKED INSIGHT] Hydrophobic membrane contactors strip gas [phase] pockets while an inline Raman digital [twin] modulates acoustic mixing to lock crystal lattice uniformity.',
+          },
+        ],
+      },
+      firstPrinciplesMatrix: {
+        invariantCore: {
+          governingLaw:
+            'Da = k·C^(n-1)·τ | Ra = g·β·ΔT·L^3 / (ν·α)',
+          axiom:
+            'Suppressing Rayleigh number (Ra -> 0) yields isotropic crystal nucleation only when capillary [phase] separation holds residence-time variance inside [tolerance].',
+        },
+        couplingMatrix: [
+          {
+            molecular:
+              'Nucleation vs. growth kinetics scale exponentially with supersaturation [gradient] and residence-time distribution (τ).',
+            spaceDrift:
+              '0g removes convective striations but traps two-phase gas slugs and shifts cooling strictly to radiative T^4 heat [flux].',
+            aiCountermeasure:
+              'Raman spectroscopy + MPC digital [twin] trims flow ratios and acoustic degassing pulses to divert off-spec [batch] slugs.',
+          },
+          {
+            molecular:
+              'Particle neck sintering densifies along grain-boundary diffusion pathways.',
+            spaceDrift:
+              'Abrasive lunar feedstock particle variance spikes seal [load] and fouls optical probes ([drift]).',
+            aiCountermeasure:
+              'Dark-current self-calibration and adaptive microwave power modulation lock sintering density without human intervention.',
+          },
+        ],
+        edgeCaseFalsification: {
+          condition:
+            'Laminar Micro-Capillary Flow vs. Turbulent Stirred-Tank Mixing Inversion',
+          inversionOutcome:
+            'Increasing impeller RPM on Earth homogenizes bulk heat and vents bubbles; in zero-g capillary channels, excessive mechanical shear shreds nascent crystals and whips gas into stable emulsions.',
+        },
+        synthesisRelay:
+          'Zero buoyancy purifies crystal lattices only when membrane degassing and Raman twins bound phase trapping.',
+      },
     },
     termDictionary: {
       batch: {
@@ -989,6 +1192,73 @@ export const STARTER_MECHANISMS: MechanismData[] = [
           'Deep-space edge: Solar thermal [flux] drives boil-off stratification and turbopump vapor ingestion risk.',
           'AI navigator: Kalman fluid [twin] fuses IMU + RF tomography to shape zero-slosh thrust pulses.',
         ],
+      },
+      highMomentumNarrative: {
+        anomalyHook:
+          '[ANOMALY] At 38% cryogenic fill in deep space, a brief thruster slew detaches liquid methane from the tank floor—turning internal slosh momentum into an invisible destabilizing torque.',
+        stages: [
+          {
+            stageLabel: 'Entry Gate',
+            telemetryTag: 'BOTTLENECK',
+            headline: 'Bond Number Collapse & Wall Climb',
+            narrative:
+              'Once hydrostatic gravity disappears, Bond number collapses and capillary surface tension [gradient] pulls propellant upward along curved tank bulkheads.',
+          },
+          {
+            stageLabel: 'Bottleneck / Filter',
+            telemetryTag: 'BOTTLENECK',
+            headline: 'Modal Phase Coupling & Vapor Ingestion',
+            narrative:
+              '[BOTTLENECK] Unshaped attitude thrusters excite spherical free-surface [phase] waves, pulling ullage vapor toward the sump and threatening turbopump inlet [clearance].',
+          },
+          {
+            stageLabel: 'Systemic Consequence',
+            telemetryTag: 'THRESHOLD',
+            headline: 'Stratification Boil-Off & Attitude Jitter',
+            narrative:
+              '[THRESHOLD] Asymmetric solar heat [flux] stratifies liquid density while fluid impacts spike bulkhead structural [load], driving modal [drift] beyond fixed-gain PID pointing [tolerance].',
+          },
+          {
+            stageLabel: 'AI / Space Override',
+            telemetryTag: 'LOCKED INSIGHT',
+            headline: 'Zero-Vibration Kalman Input Shaping',
+            narrative:
+              '[LOCKED INSIGHT] A physics-informed Kalman [twin] reads gyro wave [signal]s and RF capacitance maps, splitting RCS burns into phased pulses that cancel slosh momentum.',
+          },
+        ],
+      },
+      firstPrinciplesMatrix: {
+        invariantCore: {
+          governingLaw: 'Bo = ρ·g·L^2 / σ | ω_n = f(fill, Bo, PMD)',
+          axiom:
+            'When Bond number Bo << 1, capillary surface tension dominates hydrostatic settling, coupling fluid free-surface [phase] directly into rigid-body attitude dynamics.',
+        },
+        couplingMatrix: [
+          {
+            molecular:
+              'Cryogenic liquid-vapor interface wets tank walls along Marangoni thermal [gradient]s and screen PMD vanes.',
+            spaceDrift:
+              'Fuel depletion drives continuous modal frequency [drift]; solar [flux] stratifies ullage pressure and erodes subcooled pump [clearance].',
+            aiCountermeasure:
+              'Neural Kalman [twin] extracts wave [signal]s from IMU + RF probes to execute destructive-interference RCS input shaping.',
+          },
+          {
+            molecular:
+              'Bulkhead impulse scales with fluid mass slug velocity at engine cutoff.',
+            spaceDrift:
+              'Unbaffled low-fill waves deliver water-hammer structural [load] exceeding docking pointing [tolerance].',
+            aiCountermeasure:
+              'Autonomous micro-settling burns re-anchor liquid over the sump prior to main engine ignition.',
+          },
+        ],
+        edgeCaseFalsification: {
+          condition:
+            'High-g Settled Pendulum Regime vs. Zero-g Capillary Annular Regime',
+          inversionOutcome:
+            'Linear pendulum slosh models work accurately under 1g Earth acceleration or high axial thrust; in 0g coast, surface-tension wall climbing invalidates planar free-surface assumptions and inverts baffle effectiveness.',
+        },
+        synthesisRelay:
+          'When Bond number collapses, AI input-shaping twins cancel zero-gravity fluid waves before cavitation occurs.',
       },
     },
     termDictionary: {

@@ -24,6 +24,17 @@ export const TaggedText: React.FC<TaggedTextProps> = ({
   return (
     <span className={className}>
       {segments.map((seg, idx) => {
+        if (seg.type === 'cue') {
+          return (
+            <span
+              key={`cue_${idx}`}
+              style={{ color: 'var(--banner-accent)' }}
+              className="font-mono font-semibold text-xs tracking-tight mr-1"
+            >
+              {seg.content}
+            </span>
+          );
+        }
         if (seg.type === 'tag' && seg.termKey) {
           return (
             <button

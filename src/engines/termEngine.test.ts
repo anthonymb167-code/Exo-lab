@@ -48,3 +48,14 @@ test('recursive tag stack enforces max 3 nested levels and prevents self-referen
   stack = popTagFromStack(stack);
   assert.deepEqual(stack, ['clearance', 'gradient']);
 });
+
+test('segmentTaggedText preserves telemetry cue markers like [ANOMALY] and [BOTTLENECK]', () => {
+  const segments = segmentTaggedText(
+    '[BOTTLENECK] Reduced hydrostatic pressure limits [clearance] inside the portal [phase].',
+    acetaminophen.termDictionary
+  );
+  const cues = segments.filter((s) => s.type === 'cue').map((s) => s.content);
+  const tags = segments.filter((s) => s.type === 'tag').map((s) => s.termKey);
+  assert.deepEqual(cues, ['[BOTTLENECK]']);
+  assert.deepEqual(tags, ['clearance', 'phase']);
+});

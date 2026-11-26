@@ -5,7 +5,11 @@ import type {
   SnapshotPin,
   SyncQueueItem,
 } from '../types/science';
-import { createInitialCalibrationState } from './acquisitionEngine';
+import {
+  createInitialCalibrationState,
+  resolveFirstPrinciplesMatrix,
+  resolveSystemNarrative,
+} from './acquisitionEngine';
 import { createInitialCuriosityMemory } from './curiosityEngine';
 
 export interface VaultSnapshot {
@@ -133,9 +137,34 @@ export async function loadVault(
   }
   try {
     const parsed = JSON.parse(raw) as Partial<VaultSnapshot>;
+    const starterById = new Map(starterMechanisms.map((s) => [s.id, s]));
     const existingIds = new Set((parsed.mechanisms ?? []).map((m) => m.id));
+    const upgradedExisting = (parsed.mechanisms ?? []).map((m) => {
+      const starterMatch = starterById.get(m.id);
+      const hasNarrative = Boolean(
+        m.formatVariants?.highMomentumNarrative?.stages?.length
+      );
+      const hasMatrix = Boolean(
+        m.formatVariants?.firstPrinciplesMatrix?.couplingMatrix?.length
+      );
+      if (hasNarrative && hasMatrix) return m;
+      return {
+        ...m,
+        formatVariants: {
+          ...m.formatVariants,
+          highMomentumNarrative: hasNarrative
+            ? m.formatVariants.highMomentumNarrative
+            : starterMatch?.formatVariants.highMomentumNarrative ??
+              resolveSystemNarrative(m),
+          firstPrinciplesMatrix: hasMatrix
+            ? m.formatVariants.firstPrinciplesMatrix
+            : starterMatch?.formatVariants.firstPrinciplesMatrix ??
+              resolveFirstPrinciplesMatrix(m),
+        },
+      };
+    });
     const mergedMechanisms = [
-      ...(parsed.mechanisms ?? []),
+      ...upgradedExisting,
       ...starterMechanisms.filter((s) => !existingIds.has(s.id)),
     ];
     return {

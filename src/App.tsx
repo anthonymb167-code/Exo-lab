@@ -3,6 +3,7 @@ import { STARTER_MECHANISMS } from './data/starterMechanisms';
 import {
   createInitialCalibrationState,
   evaluateFormatFeedback,
+  switchAndLockFormat,
   triggerReTuneFormat,
 } from './engines/acquisitionEngine';
 import {
@@ -315,6 +316,13 @@ export default function App() {
     setActiveTab('calibration');
   };
 
+  const handleQuickSwitchFormat = (format: AcquisitionFormat) => {
+    setCalibration((prev) => switchAndLockFormat(prev, format));
+    setCoachingNote(
+      `Locked onto ${format.replace(/_/g, ' ')}. Explorer cards and 4-Question Tap-Cards now render in this mode.`
+    );
+  };
+
   const handlePinSnapshot = (note: string) => {
     const pin: SnapshotPin = {
       id: `pin_${Date.now()}`,
@@ -357,6 +365,7 @@ export default function App() {
       question,
       regime: activeRegime,
       level,
+      activeFormat: calibration.activeFormat,
       externalNotes,
       tappedHistory: memory.tappedTerms.slice(0, 5).map((t) => t.term),
     });
@@ -435,7 +444,7 @@ export default function App() {
                 First-Read Acquisition Test:{' '}
               </span>
               <span>
-                Compare 4 learning formats on this mechanism (Node Map, Scenario Sim, Audio Beat, or Lean Tap Stream) to lock what clicks best.
+                Compare 6 learning formats on this mechanism (Node Map, Scenario Sim, Audio Beat, Tap Stream, System Narrative, or First-Principles Matrix) to lock what clicks best.
               </span>
             </div>
             <button
@@ -455,6 +464,7 @@ export default function App() {
           activeFormat={calibration.activeFormat}
           isFormatLocked={calibration.locked}
           onOpenCalibration={() => setActiveTab('calibration')}
+          onSwitchFormat={handleQuickSwitchFormat}
           isOffline={isOffline}
           onToggleOffline={() => setIsOffline((prev) => !prev)}
           queuedSyncCount={syncQueue.length}
@@ -504,6 +514,7 @@ export default function App() {
                   onTapTag={handleTapTag}
                   onSelectMechanism={handleSelectMechanism}
                   onOpenCalibration={handleReTuneTrigger}
+                  onSwitchFormat={handleQuickSwitchFormat}
                 />
               </div>
 
@@ -562,6 +573,7 @@ export default function App() {
         mechanism={activeMechanism}
         tagStack={tagStack}
         activeRegime={activeRegime}
+        activeFormat={calibration.activeFormat}
         isOffline={isOffline}
         onPushTag={handleTapTag}
         onBackOneTag={() => setTagStack((prev) => popTagFromStack(prev))}

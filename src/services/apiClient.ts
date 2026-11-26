@@ -47,6 +47,31 @@ interface RawGeneratedResponse {
     spokenLine: string;
   }>;
   leanBullets: string[];
+  highMomentumNarrative?: {
+    anomalyHook: string;
+    stages: Array<{
+      stageLabel: string;
+      telemetryTag: string;
+      headline: string;
+      narrative: string;
+    }>;
+  };
+  firstPrinciplesMatrix?: {
+    invariantCore: {
+      governingLaw: string;
+      axiom: string;
+    };
+    couplingMatrix: Array<{
+      molecular: string;
+      spaceDrift: string;
+      aiCountermeasure: string;
+    }>;
+    edgeCaseFalsification: {
+      condition: string;
+      inversionOutcome: string;
+    };
+    synthesisRelay: string;
+  };
   termEntries: Array<{
     term: string;
     category: string;
@@ -146,6 +171,31 @@ export async function generateMechanismOnline(params: {
     label: i === 0 ? 'Space shift' : i === 1 ? 'Edge regime' : 'AI loop',
   }));
 
+  const stageOrder: Array<
+    'Entry Gate' | 'Bottleneck / Filter' | 'Systemic Consequence' | 'AI / Space Override'
+  > = ['Entry Gate', 'Bottleneck / Filter', 'Systemic Consequence', 'AI / Space Override'];
+
+  const highMomentumNarrative =
+    g.highMomentumNarrative && g.highMomentumNarrative.stages?.length
+      ? {
+          anomalyHook: g.highMomentumNarrative.anomalyHook,
+          stages: g.highMomentumNarrative.stages.slice(0, 4).map((s, idx) => ({
+            stageLabel: stageOrder[idx] ?? 'Entry Gate',
+            telemetryTag: (['BOTTLENECK', 'THRESHOLD', 'LOCKED INSIGHT'].includes(
+              s.telemetryTag
+            )
+              ? s.telemetryTag
+              : idx >= 3
+              ? 'LOCKED INSIGHT'
+              : idx === 2
+              ? 'THRESHOLD'
+              : 'BOTTLENECK') as 'BOTTLENECK' | 'THRESHOLD' | 'LOCKED INSIGHT',
+            headline: s.headline,
+            narrative: s.narrative,
+          })),
+        }
+      : undefined;
+
   return {
     id: `ai_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
     title: g.title || params.topic,
@@ -172,6 +222,8 @@ export async function generateMechanismOnline(params: {
       leanTapStream: {
         bullets: g.leanBullets ?? [],
       },
+      highMomentumNarrative,
+      firstPrinciplesMatrix: g.firstPrinciplesMatrix,
     },
     termDictionary,
     simulationProfile: {
@@ -213,6 +265,7 @@ export async function expandTermOnline(params: {
   question: string;
   regime: SpaceRegime;
   level: AcademicLevel;
+  activeFormat?: string;
   externalNotes?: string;
   tappedHistory: string[];
 }): Promise<string> {

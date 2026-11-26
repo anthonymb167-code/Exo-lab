@@ -24,7 +24,9 @@ export type AcquisitionFormat =
   | 'visual_node_map'
   | 'interactive_sim'
   | 'audio_script_beat'
-  | 'lean_tap_stream';
+  | 'lean_tap_stream'
+  | 'system_narrative'
+  | 'first_principles_matrix';
 
 export type TermCategory = 'scientific' | 'industrial' | 'context_shifted';
 
@@ -51,6 +53,39 @@ export interface FlowNode {
   linkedTerms: string[];
 }
 
+export interface NarrativeStage {
+  stageLabel:
+    | 'Entry Gate'
+    | 'Bottleneck / Filter'
+    | 'Systemic Consequence'
+    | 'AI / Space Override';
+  telemetryTag: 'BOTTLENECK' | 'THRESHOLD' | 'LOCKED INSIGHT';
+  headline: string;
+  narrative: string;
+}
+
+export interface SystemNarrativeVariant {
+  anomalyHook: string;
+  stages: NarrativeStage[];
+}
+
+export interface FirstPrinciplesMatrixVariant {
+  invariantCore: {
+    governingLaw: string;
+    axiom: string;
+  };
+  couplingMatrix: Array<{
+    molecular: string;
+    spaceDrift: string;
+    aiCountermeasure: string;
+  }>;
+  edgeCaseFalsification: {
+    condition: string;
+    inversionOutcome: string;
+  };
+  synthesisRelay: string;
+}
+
 export interface FormatVariantContent {
   visualNodeMap: {
     nodes: FlowNode[];
@@ -75,6 +110,8 @@ export interface FormatVariantContent {
   leanTapStream: {
     bullets: string[];
   };
+  highMomentumNarrative?: SystemNarrativeVariant;
+  firstPrinciplesMatrix?: FirstPrinciplesMatrixVariant;
 }
 
 export interface SimulationAxisSpec {
