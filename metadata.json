@@ -1,0 +1,6 @@
+{
+  "name": "Exosphere Lab",
+  "description": "Interactive Space + AI cross-science simulation studio with adaptive acquisition formatting, recursive 4-question concept cards, and offline-first digital twin scenarios.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
